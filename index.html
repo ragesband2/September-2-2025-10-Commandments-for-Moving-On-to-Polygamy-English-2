@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polygamy Transition Guide</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --text-color: #333;
+            --bg-color: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+        }
+
+        .commandments-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 40px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .commandments-table th,
+        .commandments-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .commandments-table th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: bold;
+        }
+
+        .commandment-item {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .commandment-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .commandment-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        .commandment-title {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .commandment-description {
+            color: #666;
+            font-style: italic;
+        }
+
+        .mindset-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .mindset-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            border-left: 4px solid var(--secondary-color);
+            background: #f8f9fa;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .final-reminder {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            font-style: italic;
+            color: #333;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Animation styles */
+        @keyframes hueRotate {
+            0% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(180deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        @keyframes glowEffect {
+            0% { box-shadow: 0 0 5px var(--secondary-color); }
+            50% { box-shadow: 0 0 20px var(--accent-color); }
+            100% { box-shadow: 0 0 5px var(--secondary-color); }
+        }
+
+        .animate-hue {
+            animation: hueRotate 2s ease-in-out;
+        }
+
+        .glow-effect {
+            animation: glowEffect 2s infinite alternate;
+        }
+
+        .image-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .commandment-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .commandment-image:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .commandments-table {
+                display: block;
+            }
+            
+            .commandment-item {
+                display: block;
+            }
+            
+            .commandment-number {
+                display: inline-block;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>10 Commandments for Moving On to Polygamy</h1>
+        
+        <table class="commandments-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Commandment</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody id="commandments-body">
+                <!-- Commandments will be populated by JavaScript -->
+            </tbody>
+        </table>
+
+        <div class="mindset-section">
+            <h2 style="color: var(--primary-color); margin-bottom: 20px;">Key Mindset Shifts</h2>
+            
+            <div class="mindset-item">
+                <strong>Polygamy > Monogamy:</strong><br>
+                "Idol ko sina solomon maraming kabit… kaya pala divorce, annulment break 3 exes loko ka pala e."
+            </div>
+            
+            <div class="mindset-item">
+                <strong>Concubinage vs. Adultery:</strong><br>
+                "Kung adultery kayo concubinage na kami masarap yung maraming minamahal."
+            </div>
+            
+            <div class="mindset-item">
+                <strong>No Regrets, No Looking Back:</strong><br>
+                "Wag ka duwag tanga siya move on hindi kita mahal hanap ka iba."
+            </div>
+            
+            <div class="mindset-item">
+                <strong>Build a Support Network:</strong><br>
+                "Imbitado sa party. gusto ko kayong magstay sa lahat ng boundaries."
+            </div>
+        </div>
+
+        <div class="final-reminder">
+            <p>"Past is past. Mapapatawad ko sila maraming consent basta walang iwanan."</p>
+            <p>→ Forgive but don't forget. Ensure all parties agree to non-monogamy without coercion.</p>
+        </div>
+    </div>
+
+    <script>
+        // Commandments data
+        const commandments = [
+            {
+                number: 1,
+                title: "Reject Monogamy Outright",
+                description: "\"Ayoko na magpakasal sa isa lang.\"<br>→ Refuse lifelong 1-on-1 commitments. Prioritize open/poly relationships.",
+                image: "https://picsum.photos/seed/reject-monogamy/200/200.jpg"
+            },
+            {
+                number: 2,
+                title: "Focus on New Connections, Not Exes",
+                description: "\"Hindi makamove on kayna ex… iwan si ex focus mga bagong darating.\"<br>→ Cut ties with ex-partners. Redirect energy to new people.",
+                image: "https://picsum.photos/seed/new-connections/200/200.jpg"
+            },
+            {
+                number: 3,
+                title: "Eliminate Jealousy in Relationships",
+                description: "\"Sunugin natin ang close relationship ayaw nina third party… si ex selosa red flag.\"<br>→ Avoid possessive partners. Polygamy is a \"green flag\" (non-jealous).",
+                image: "https://picsum.photos/seed/no-jealousy/200/200.jpg"
+            },
+            {
+                number: 4,
+                title: "Embrace Non-Monogamy",
+                description: "\"Kung ayaw nina ex monogamy… iwan si ex may iba pa naman dyan.\"<br>→ Reject 1-on-1 expectations. Seek multiple partners openly.",
+                image: "https://picsum.photos/seed/non-monogamy/200/200.jpg"
+            },
+            {
+                number: 5,
+                title: "Prioritize Self-Growth Over Age",
+                description: "\"Move on sa age 30… maraming egg cells na mga karelasyon.\"<br>→ Use time to build diverse connections, not just romantic ones.",
+                image: "https://picsum.photos/seed/self-growth/200/200.jpg"
+            },
+            {
+                number: 6,
+                title: "Never Reconcile with Unfaithful Exes",
+                description: "\"Kung babalik si ex 1 is to 1… wag na balikan kasi may third party na yan.\"<br>→ If an ex returns after cheating, reject them. You deserve better.",
+                image: "https://picsum.photos/seed/no-reconciliation/200/200.jpg"
+            },
+            {
+                number: 7,
+                title: "Consider Concubinage (If Single)",
+                description: "\"Mangabit ka sa mga concubinage basta single safe… kapag taken kasi selosa red flag.\"<br>→ For single people: explore consensual non-monogamy. Avoid if already committed (jealousy risk).",
+                image: "https://picsum.photos/seed/concubinage/200/200.jpg"
+            },
+            {
+                number: 8,
+                title: "Respect Maternal Bonds",
+                description: "\"Marami akong nanay i respect that.\"<br>→ Honor mothers/parental figures. Their approval matters.",
+                image: "https://picsum.photos/seed/maternal-bonds/200/200.jpg"
+            },
+            {
+                number: 9,
+                title: "Avoid Emotional Manipulation",
+                description: "\"Kung mahal ka ni nanay ex hindi ka nya bubuntisin sa iba… kapag nabuntis si ex nanay sa iba… hindi kita mahal nanay ex.\"<br>→ Reject partners who use pregnancy/children to control you. Your feelings matter.",
+                image: "https://picsum.photos/seed/no-manipulation/200/200.jpg"
+            },
+            {
+                number: 10,
+                title: "Choose Intelligence Over Emotion",
+                description: "\"Utak delikado timbang mas better to walk away… past is past.\"<br>→ Prioritize logic over heartache. Move forward decisively.",
+                image: "https://picsum.photos/seed/intelligence-over-emotion/200/200.jpg"
+            }
+        ];
+
+        // Populate commandments table
+        const tbody = document.getElementById('commandments-body');
+        commandments.forEach(cmd => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${cmd.number}</td>
+                <td>
+                    <div class="commandment-item" data-commandment="${cmd.number}">
+                        <span class="commandment-number">${cmd.number}</span>
+                        <div>
+                            <div class="commandment-title">${cmd.title}</div>
+                            <div class="commandment-description">${cmd.description}</div>
+                        </div>
+                        <div class="image-container">
+                            <img src="${cmd.image}" alt="${cmd.title}" class="commandment-image">
+                        </div>
+                    </div>
+                </td>
+                <td></td>
+            `;
+            tbody.appendChild(row);
+        });
+
+        // Add click handlers for animations and speech
+        document.querySelectorAll('.commandment-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const cmdNumber = this.getAttribute('data-commandment');
+                const cmdData = commandments.find(c => c.number == cmdNumber);
+                
+                // Apply animations
+                this.classList.add('animate-hue');
+                setTimeout(() => {
+                    this.classList.remove('animate-hue');
+                    this.classList.add('glow-effect');
+                    
+                    // Speak the text
+                    speakText(`${cmdData.title}. ${cmdData.description}`);
+                    
+                    // Remove glow effect after 5 seconds
+                    setTimeout(() => {
+                        this.classList.remove('glow-effect');
+                    }, 5000);
+                }, 2000);
+            });
+        });
+
+        // Text-to-speech functionality
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                speechSynthesis.speak(utterance);
+            } else {
+                console.log('Speech synthesis not supported');
+            }
+        }
+
+        // Initialize with first commandment spoken
+        window.addEventListener('load', () => {
+            const firstCmd = commandments[0];
+            speakText(`Welcome to the 10 Commandments for Moving On to Polygamy. First commandment: ${firstCmd.title}. ${firstCmd.description}`);
+        });
+    </script>
+</body>
+</html>
